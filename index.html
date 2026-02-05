@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll System Level 1 DFD</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .mermaid {
+            width: 100%;
+            max-width: 800px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Payroll System Level 1 DFD</h1>
+    <div class="mermaid">
+graph TD
+    %% Entities
+    E1[Employee]
+    E2[Bank]
+
+    %% Processes
+    P1((1.0 Collect Employee Data))
+    P2((2.0 Calculate Payroll))
+    P3((3.0 Generate Payslip))
+
+    %% Data Stores
+    D1[(D1 Employee Database)]
+    D2[(D2 Payroll Database)]
+
+    %% Data Flows
+    E1 -- "Personal Info / Time Sheets" --> P1
+    P1 -- "Valid Employee Data" --> D1
+
+    D1 -- "Employee Records" --> P2
+    P2 -- "Calculated Wages" --> D2
+
+    D2 -- "Payroll Details" --> P3
+    P3 -- "Payslip" --> E1
+    P3 -- "Payment Report" --> E2
+    </div>
+</body>
+</html>
